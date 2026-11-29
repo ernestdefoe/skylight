@@ -69,7 +69,7 @@ class LookTest extends TestCase
         $this->assertSame(['tags' => 'below', 'night' => 'black'], Look::sanitize(['tags' => 'below', 'night' => 'black']));
         $this->assertSame([], Look::sanitize(['tags' => 'above', 'night' => 'purple']));
 
-        // Tags and Night are sections of their own (1.2): open Tags only.
+        // Tags and Night are sections of their own: open Tags only.
         $look = new Look($this->settings(['ernestdefoe-skylight.sections' => '["view","tags"]']));
         $member = $this->user(['tags' => 'below', 'night' => 'black'], canUseStudio: true);
         ['look' => $result] = $look->for($member);

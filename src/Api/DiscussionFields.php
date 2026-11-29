@@ -101,7 +101,8 @@ class DiscussionFields
 
     public function wanted(Context $context): bool
     {
-        // The admin can leave excerpts off cards (sticky rows still get theirs).
+        // The admin can leave excerpts off cards. Sticky rows still get theirs
+        // (replacesStickyExcerpt), shown in List and Compact.
         if (! $this->settings->get('ernestdefoe-skylight.card_excerpts')) {
             return false;
         }

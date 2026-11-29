@@ -28,6 +28,11 @@ function cardThumbnail(item: DiscussionListItem): string | null {
   return typeof url === 'string' && url ? url : null;
 }
 
+/** Cards that show excerpts: the one view that needs more data from the list request. */
+function wantsExcerpts(): boolean {
+  return isCards() && payload().cardExcerpts;
+}
+
 const isCards = () => document.documentElement.hasAttribute('data-sky') && currentView() === 'cards';
 
 /** A row in a list that takes the member's view: not a search result (core's MinimalDiscussionListItem). */
@@ -50,9 +55,9 @@ export function setView(view: string): void {
   reloadIfNeeded(before);
 }
 
-/** After the view changed from `before`: reload the list if Cards came or went. */
+/** After the view changed from `before`: reload the list if Cards came or went (only cards with excerpts need other data). */
 export function reloadIfNeeded(before: string): void {
-  if ((before === 'cards') !== (currentView() === 'cards') && app.discussions?.hasItems()) app.discussions.refresh();
+  if (payload().cardExcerpts && (before === 'cards') !== (currentView() === 'cards') && app.discussions?.hasItems()) app.discussions.refresh();
 }
 
 /** The toolbar switch: three icons beside Refresh. */
@@ -81,14 +86,14 @@ function viewSwitch(): JSX.Element {
 function extendList() {
   // filter[skylight]=cards asks the API for each discussion's excerpt (one query per page).
   extend(DiscussionListState.prototype, 'requestParams', function (params: any) {
-    if (isCards()) params.filter = { ...(params.filter || {}), skylight: 'cards' };
+    if (wantsExcerpts()) params.filter = { ...(params.filter || {}), skylight: 'cards' };
   });
 
   // A guest on Cards: the list preloaded into the page was built without the
   // guest's browser-held choice, so it has no excerpts. Fetch it once more.
   extend(IndexPage.prototype, 'oncreate', function () {
     const first = app.discussions?.getPages()?.[0]?.items?.[0];
-    if (currentView() === 'cards' && first && first.attribute('skylightExcerpt') === undefined) app.discussions.refresh();
+    if (wantsExcerpts() && first && first.attribute('skylightExcerpt') === undefined) app.discussions.refresh();
   });
 
   extend(IndexPage.prototype, 'actionItems', function (items) {

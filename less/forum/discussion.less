@@ -112,8 +112,17 @@ html[data-sky][data-sky-density="compact"] {
 
     &::before { display: none; }
   }
+  // One hairline between two posts, inset from the column's sides like the
+  // discussion list's (not the two pane borders meeting, edge to edge).
+  .PostStream-item:has(+ .PostStream-item > .CommentPost) > .CommentPost {
+    border-bottom-width: 0;
+  }
   .PostStream-item + .PostStream-item > .CommentPost {
-    border-top-color: var(--sky-hairline);
+    border-top-width: 0;
+    background-image: linear-gradient(var(--sky-hairline), var(--sky-hairline));
+    background-size: calc(100% - 2 * var(--post-padding, 20px)) 1px;
+    background-position: var(--post-padding, 20px) 0;
+    background-repeat: no-repeat;
   }
   // Round the column's ends: its first post, and a post after anything that
   // isn't one (an event line); its last, and a post before anything else.
@@ -121,7 +130,8 @@ html[data-sky][data-sky-density="compact"] {
   .PostStream-item:not(:has(> .CommentPost)) + .PostStream-item > .CommentPost {
     border-top-left-radius: var(--sky-radius);
     border-top-right-radius: var(--sky-radius);
-    border-top-color: var(--sky-pane-border);
+    border-top-width: 1px;
+    background-image: none;
   }
   .PostStream-item:not(:first-child):not(:has(> .CommentPost)) + .PostStream-item > .CommentPost {
     margin-top: 8px;
@@ -131,4 +141,11 @@ html[data-sky][data-sky-density="compact"] {
     border-bottom-right-radius: var(--sky-radius);
     box-shadow: var(--sky-shadow);
   }
+}
+
+// flarum/realtime's "… is typing" bar sits in the stream between the posts and
+// the reply box, with no margin of its own: keep it off both, in both densities.
+html[data-sky] .PostStream > .TypingUsersContainer {
+  margin: 8px 0;
+  border-radius: var(--sky-radius-sm);
 }

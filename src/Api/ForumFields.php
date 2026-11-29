@@ -45,6 +45,7 @@ class ForumFields
                         'canUseStudio' => $this->look->canUseStudio($actor),
                         'tagAccent' => (bool) $this->settings->get('ernestdefoe-skylight.tag_accent'),
                         'presets' => is_array($presets) ? array_values(array_filter(array_map('strval', $presets), fn ($hex) => preg_match('/^#[0-9a-f]{6}$/', $hex))) : [],
+                        'cardExcerpts' => (bool) $this->settings->get('ernestdefoe-skylight.card_excerpts'),
                         'presetsReplace' => (bool) $this->settings->get('ernestdefoe-skylight.presets_replace'),
                         'multiTagColor' => Color::hex((string) $this->settings->get('ernestdefoe-skylight.multi_tag_color')),
                         'backgrounds' => $this->backgrounds->all(),

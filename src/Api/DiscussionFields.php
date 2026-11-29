@@ -101,6 +101,11 @@ class DiscussionFields
 
     public function wanted(Context $context): bool
     {
+        // The admin can leave excerpts off cards (sticky rows still get theirs).
+        if (! $this->settings->get('ernestdefoe-skylight.card_excerpts')) {
+            return false;
+        }
+
         return (($context->request->getQueryParams()['filter'] ?? [])['skylight'] ?? null) === 'cards'
             || ($this->theme->for($context->request) && $this->look->for($context->getActor())['look']['view'] === 'cards');
     }

@@ -97,6 +97,8 @@ return [
         // One color for a discussion with several colored tags ('' = off:
         // the first tag's color, as before).
         ->default('ernestdefoe-skylight.multi_tag_color', '')
+        // Cards show a short excerpt of the opening post.
+        ->default('ernestdefoe-skylight.card_excerpts', true)
         // Cards: fof/discussion-thumbnail's image (off, small, medium, large).
         ->default('ernestdefoe-skylight.card_thumbnail', 'off')
         ->default('ernestdefoe-skylight.tag_accent', true)

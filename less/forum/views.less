@@ -21,7 +21,7 @@ html[data-sky][data-sky-view="cards"] .DiscussionList > .DiscussionList-discussi
     display: flex;
   }
 }
-html[data-sky][data-sky-view="cards"] .DiscussionListItem {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem {
   .sky-pane();
   padding: 0;
   flex: 1;
@@ -58,7 +58,7 @@ html[data-sky][data-sky-view="cards"] .DiscussionListItem {
     z-index: 5;
   }
 }
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-content {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-content {
   flex: 1;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -67,14 +67,14 @@ html[data-sky][data-sky-view="cards"] .DiscussionListItem-content {
   gap: 12px 10px;
   padding: 16px 16px 14px;
 }
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-main {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-main {
   grid-area: main;
   display: flex;
   flex-direction: column;
   min-width: 0;
   align-self: start;
 }
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-title {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-title {
   order: 2;
   margin-right: 0;
   font-size: 1.1em;
@@ -86,10 +86,17 @@ html[data-sky][data-sky-view="cards"] .DiscussionListItem-title {
   overflow: hidden;
   margin: 0;
 }
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-info {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-info {
   display: contents;
 
   > li { display: block; }
+  // Hidden on a card (one rule, so nothing above can show them again):
+  // fof/discussion-views' own count (Skylight shows it as a stat), who replied
+  // (it moved to the card's foot, Skylight-who) and core's sticky excerpt
+  // when the card has its own.
+  > li.item-discussion-views,
+  > li.item-terminalPost,
+  &:has(.item-skylightExcerpt) > li.item-excerpt { display: none; }
   // flarum/tags floats the tags beside the title on wide screens; on a card
   // they sit above it.
   > .item-tags {
@@ -128,18 +135,14 @@ html[data-sky][data-sky-view="cards"] .DiscussionListItem-info {
     order: 0;
     margin: -16px -16px 12px;
   }
-  // Core's sticky excerpt repeats the card's own excerpt.
-  &:has(.item-skylightExcerpt) > .item-excerpt {
-    display: none;
-  }
 }
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-author {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-author {
   grid-area: author;
   position: relative;
   .Avatar { --size: 26px; width: 26px; height: 26px; font-size: 11px; line-height: 26px; }
 }
 // Badges (sticky, locked…): small, on the avatar's top-left corner.
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-badges {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-badges {
   position: absolute;
   top: -7px;
   left: -7px;
@@ -154,7 +157,7 @@ html[data-sky][data-sky-view="cards"] .DiscussionListItem-badges {
   }
 }
 // The card's foot: who replied, then the counts.
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-stats {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-stats {
   grid-area: stats;
   position: static;
   width: auto;
@@ -169,7 +172,7 @@ html[data-sky][data-sky-view="cards"] .DiscussionListItem-stats {
     min-width: 0;
   }
 }
-html[data-sky][data-sky-view="cards"] .Skylight-who {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .Skylight-who {
   flex: 1;
   min-width: 0;
   font-size: 0.85em;
@@ -178,7 +181,7 @@ html[data-sky][data-sky-view="cards"] .Skylight-who {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-content {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-content {
   min-height: 150px;
 }
 
@@ -186,33 +189,37 @@ html[data-sky][data-sky-view="cards"] .DiscussionListItem-content {
 html[data-sky][data-sky-view="compact"] .DiscussionList > .DiscussionList-discussions {
   padding: 4px;
 }
-html[data-sky][data-sky-view="compact"] .DiscussionListItem-content {
+html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-content {
   padding: 7px 12px;
   gap: 10px;
 }
 // The row's menu button, centered in the short row (core pins it near the
-// top of a taller one, so here it hung below the row's edge).
-html[data-sky][data-sky-view="compact"] .DiscussionListItem-controls {
-  top: 50%;
-  margin-top: -18px;
+// top of a taller one, so here it hung below the row's edge). 🚨 Tablet and up
+// only: on phones core puts the menu in the row's flow (it slides out from
+// under it), and the negative margin pulled every next row up over this one.
+@media @tablet-up {
+  html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-controls {
+    top: 50%;
+    margin-top: -18px;
+  }
 }
-html[data-sky][data-sky-view="compact"] .DiscussionListItem-author .Avatar {
+html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-author .Avatar {
   --size: 24px;
   width: 24px;
   height: 24px;
   font-size: 10px;
   line-height: 24px;
 }
-html[data-sky][data-sky-view="compact"] .DiscussionListItem-badges {
+html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-badges {
   display: none;
 }
-html[data-sky][data-sky-view="compact"] .DiscussionListItem-main {
+html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-main {
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
 }
-html[data-sky][data-sky-view="compact"] .DiscussionListItem-title {
+html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-title {
   margin: 0;
   flex: 1;
   min-width: 0;
@@ -221,7 +228,7 @@ html[data-sky][data-sky-view="compact"] .DiscussionListItem-title {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html[data-sky][data-sky-view="compact"] .DiscussionListItem-info {
+html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-info {
   flex: none;
   white-space: nowrap;
 
@@ -238,28 +245,32 @@ html[data-sky][data-sky-view="compact"] .DiscussionListItem-info {
   }
 }
 // "Below, all shown": in Compact the tags stay in the row, every one of them.
-html[data-sky][data-sky-view="compact"][data-sky-tags="below"] .DiscussionListItem-info > .item-tags {
+html[data-sky][data-sky-view="compact"][data-sky-tags="below"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-info > .item-tags {
   max-width: none;
   -webkit-mask-image: none;
   mask-image: none;
 }
 
-// Card pictures (fof/discussion-thumbnail), at the admin's size.
-html[data-sky][data-sky-view="cards"] .Skylight-cardThumb {
+// Card pictures (fof/discussion-thumbnail), at the admin's size. A size is an
+// aspect ratio, not a height: a fixed height cropped the same picture
+// differently on a phone's one wide card and a desktop's narrower ones.
+// Large is 16:9, the shape most pictures are made in.
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .Skylight-cardThumb {
   display: block;
   width: 100%;
-  height: 140px;
+  height: auto;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
   border-radius: var(--sky-radius) var(--sky-radius) 0 0;
   background: var(--control-bg);
 
-  &--small { height: 96px; }
-  &--large { height: 190px; }
+  &--small { aspect-ratio: 3 / 1; }
+  &--large { aspect-ratio: 16 / 9; }
   &.is-broken { display: none; }
   &.is-small { object-fit: scale-down; }
 }
 // The picture replaced the author's avatar (fof's doing); with it on top of
 // the card, the avatar is back in the foot.
-html[data-sky][data-sky-view="cards"] .DiscussionListItem-author:has(.Skylight-authorAvatar) .DiscussionListItem-author-avatar:has(> .DiscussionListItem-thumbnail) {
+html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-author:has(.Skylight-authorAvatar) .DiscussionListItem-author-avatar:has(> .DiscussionListItem-thumbnail) {
   display: none;
 }

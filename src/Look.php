@@ -26,8 +26,10 @@ final class Look
     /** Studio sections and the look keys each one controls. Readability is always offered. */
     public const SECTIONS = [
         'accent' => ['accent'],
-        'view' => ['view', 'tags'],
-        'background' => ['bg', 'night'],
+        'view' => ['view'],
+        'tags' => ['tags'],
+        'background' => ['bg'],
+        'night' => ['night'],
         'glass' => ['glass', 'blur'],
         'corners' => ['radius'],
         'density' => ['density'],

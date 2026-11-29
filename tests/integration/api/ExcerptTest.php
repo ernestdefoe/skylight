@@ -27,6 +27,14 @@ class ExcerptTest extends SkylightTestCase
     }
 
     #[Test]
+    public function cards_send_no_excerpts_when_the_admin_turned_them_off(): void
+    {
+        $this->setting('ernestdefoe-skylight.card_excerpts', '0');
+
+        $this->assertSame([1 => false, 2 => false], $this->excerpts(['filter' => ['skylight' => 'cards']]));
+    }
+
+    #[Test]
     public function a_member_on_cards_gets_excerpts_without_asking(): void
     {
         $this->assertSame('The harbor walk is on the 14th.', $this->excerpts([], 2)[1]);

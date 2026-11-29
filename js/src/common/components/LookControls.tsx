@@ -55,8 +55,9 @@ export default class LookControls extends Component<LookControlsAttrs> {
       <div className="Skylight-controls">
         {this.attrs.before}
         {has('accent') && this.section('accent', this.accent())}
-        {has('view') && this.section('view', this.listView())}
-        {has('background') && this.section('background', [this.backgrounds(), this.row('night', this.choice('night'))])}
+        {(has('view') || has('tags')) && this.section('view', this.listView(has('view'), has('tags')))}
+        {(has('background') || has('night')) &&
+          this.section('background', [has('background') && this.backgrounds(), has('night') && this.row('night', this.choice('night'))])}
         {has('glass') &&
           this.section(
             'glass',
@@ -94,12 +95,12 @@ export default class LookControls extends Component<LookControlsAttrs> {
     );
   }
 
-  /** Discussion list: the view, then where its tags go. */
-  listView() {
+  /** Discussion list: the view, then where its tags go (each when its section is open). */
+  listView(view: boolean, tags: boolean) {
     return (
       <div>
-        {this.choice('view', { list: 'fas fa-list', cards: 'fas fa-th-large', compact: 'fas fa-bars' })}
-        {this.row('tags', this.choice('tags'))}
+        {view && this.choice('view', { list: 'fas fa-list', cards: 'fas fa-th-large', compact: 'fas fa-bars' })}
+        {tags && this.row('tags', this.choice('tags'))}
       </div>
     );
   }

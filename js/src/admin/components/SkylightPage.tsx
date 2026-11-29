@@ -48,6 +48,7 @@ export default class SkylightPage extends ExtensionPage {
                 {this.backgroundsCard()}
                 {isExtensionEnabled('fof-discussion-thumbnail') && this.thumbnailCard()}
                 {this.card('more.title', null, [
+                  this.switch('ernestdefoe-skylight.card_excerpts', 'more.card_excerpts'),
                   this.switch('ernestdefoe-skylight.tag_accent', 'more.tag_accent'),
                   this.multiTagControl(),
                   this.switch('ernestdefoe-skylight.auto_solid', 'more.auto_solid'),

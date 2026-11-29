@@ -26,8 +26,10 @@ export type LookKey = keyof Look;
 
 export const SECTIONS: Record<string, LookKey[]> = {
   accent: ['accent'],
-  view: ['view', 'tags'],
-  background: ['bg', 'night'],
+  view: ['view'],
+  tags: ['tags'],
+  background: ['bg'],
+  night: ['night'],
   glass: ['glass', 'blur'],
   corners: ['radius'],
   density: ['density'],
@@ -84,6 +86,8 @@ export interface Payload {
   canUseStudio: boolean;
   tagAccent: boolean;
   presets: string[];
+  /** Cards show an excerpt (the admin can turn them off). */
+  cardExcerpts: boolean;
   /** The admin's presets take the built-in six's place (else they are added). */
   presetsReplace: boolean;
   /** One color for a discussion with several colored tags (null = off). */
@@ -100,6 +104,7 @@ export function payload(): Payload {
     canUseStudio: !!p.canUseStudio,
     tagAccent: !!p.tagAccent,
     presets: p.presets || [],
+    cardExcerpts: p.cardExcerpts !== false,
     presetsReplace: !!p.presetsReplace,
     multiTagColor: hex(p.multiTagColor),
     // The PHP side sends {} for "none", which JSON may turn into [].

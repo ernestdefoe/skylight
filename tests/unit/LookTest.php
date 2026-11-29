@@ -69,13 +69,17 @@ class LookTest extends TestCase
         $this->assertSame(['tags' => 'below', 'night' => 'black'], Look::sanitize(['tags' => 'below', 'night' => 'black']));
         $this->assertSame([], Look::sanitize(['tags' => 'above', 'night' => 'purple']));
 
-        // Tags belong to the list view's section, the night tone to the background's.
-        $look = new Look($this->settings(['ernestdefoe-skylight.sections' => '["view"]']));
+        // Tags and Night are sections of their own (1.2): open Tags only.
+        $look = new Look($this->settings(['ernestdefoe-skylight.sections' => '["view","tags"]']));
         $member = $this->user(['tags' => 'below', 'night' => 'black'], canUseStudio: true);
         ['look' => $result] = $look->for($member);
 
         $this->assertSame('below', $result['tags']);
-        $this->assertSame('blue', $result['night']);   // background section is closed
+        $this->assertSame('blue', $result['night']);   // the Night section is closed
+
+        // The list view's section alone no longer opens Tags.
+        $viewOnly = (new Look($this->settings(['ernestdefoe-skylight.sections' => '["view"]'])))->for($member)['look'];
+        $this->assertSame('beside', $viewOnly['tags']);
         $this->assertSame('below', Stamp::attributes($result)['data-sky-tags']);
         $this->assertSame('blue', Stamp::attributes($result)['data-sky-night']);
     }

@@ -1,7 +1,9 @@
 /**
  * Accents that stay readable. Mirrors src/Color.php (keep the two in step):
- * the accent is nudged until it reaches 4.5:1 as text on Skylight's panes,
- * darker in the light scheme and lighter in the dark one.
+ * as text, the accent is nudged until it reaches 4.5:1 on Skylight's panes,
+ * darker in the light scheme and lighter in the dark one. As a fill (buttons,
+ * the colored header) it stays the color picked, and the text on it is white
+ * or ink, whichever reads, as core's Tags does for a tag's own color.
  */
 const LIGHT_PANE = '#f4f7fa';
 const DARK_PANE = '#161c27';
@@ -59,9 +61,21 @@ function ink(background: string): string {
   return contrast('#ffffff', background) >= contrast(INK, background) ? '#ffffff' : INK;
 }
 
+/** The color as picked, unless neither white nor ink reaches 4.5:1 on it (a few mid tones): then the smallest step darker or lighter that does. */
+function fill(color: string): string {
+  for (let i = 0; i <= 25; i++) {
+    for (const toward of ['#000000', '#ffffff']) {
+      const mixed = mix(color, toward, i * 0.04);
+      if (contrast(ink(mixed), mixed) >= 4.5) return mixed;
+    }
+  }
+  return '#000000';
+}
+
 export function accents(accent: string) {
   const base = hex(accent) ?? '#127c86';
   const light = reach(base, LIGHT_PANE, '#000000');
   const dark = reach(base, DARK_PANE, '#ffffff');
-  return { light, dark, inkLight: ink(light), inkDark: ink(dark), nudged: light !== base };
+  const f = fill(base);
+  return { light, dark, fill: f, ink: ink(f), nudged: light !== base };
 }

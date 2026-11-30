@@ -5,13 +5,17 @@
 // ---------------------------------------------------------------------------
 
 // The accent in force: inside a tag, the tag's color (set inline by the
-// forum JS, contrast-nudged); otherwise the visitor's accent (set inline by
-// the server). Inline values beat any stylesheet, so the tag's color is read
-// first rather than overridden.
+// forum JS); otherwise the visitor's accent (set inline by the server).
+// Inline values beat any stylesheet, so the tag's color is read first rather
+// than overridden. @accent is for text (contrast-nudged per scheme); @fill is
+// the color itself, for buttons and the colored header, with @ink on it.
+// The fallbacks cover a look a guest saved before --sky-fill existed.
 @accent: ~"var(--sky-tag-accent, var(--sky-accent))";
 @accent-dark: ~"var(--sky-tag-accent-dark, var(--sky-accent-dark))";
+@fill: ~"var(--sky-tag-fill, var(--sky-fill, var(--sky-accent)))";
+@fill-dark: ~"var(--sky-tag-fill, var(--sky-fill, var(--sky-accent-dark)))";
 @ink: ~"var(--sky-tag-ink, var(--sky-ink))";
-@ink-dark: ~"var(--sky-tag-ink-dark, var(--sky-ink-dark))";
+@ink-dark: ~"var(--sky-tag-ink, var(--sky-ink-dark, var(--sky-ink)))";
 
 html[data-sky] {
   // Flarum's palette, light scheme.
@@ -43,11 +47,11 @@ html[data-sky] {
   // The accent, everywhere core uses the primary color.
   --primary-color: @accent;
   --link-color: @accent;
-  --button-primary-bg: @accent;
+  --button-primary-bg: @fill;
   --button-primary-color: @ink;
-  --button-primary-bg-hover: ~"color-mix(in srgb, @{accent} 88%, #000)";
-  --button-primary-bg-active: ~"color-mix(in srgb, @{accent} 80%, #000)";
-  --button-primary-bg-disabled: @accent;
+  --button-primary-bg-hover: ~"color-mix(in srgb, @{fill} 88%, #000)";
+  --button-primary-bg-active: ~"color-mix(in srgb, @{fill} 80%, #000)";
+  --button-primary-bg-disabled: @fill;
 
   // Glass.
   --sky-pane: ~"rgba(255, 255, 255, .8)";
@@ -96,11 +100,11 @@ html[data-sky][data-theme^="dark"] {
 
   --primary-color: @accent-dark;
   --link-color: @accent-dark;
-  --button-primary-bg: @accent-dark;
+  --button-primary-bg: @fill-dark;
   --button-primary-color: @ink-dark;
-  --button-primary-bg-hover: ~"color-mix(in srgb, @{accent-dark} 86%, #fff)";
-  --button-primary-bg-active: ~"color-mix(in srgb, @{accent-dark} 78%, #fff)";
-  --button-primary-bg-disabled: @accent-dark;
+  --button-primary-bg-hover: ~"color-mix(in srgb, @{fill-dark} 86%, #fff)";
+  --button-primary-bg-active: ~"color-mix(in srgb, @{fill-dark} 78%, #fff)";
+  --button-primary-bg-disabled: @fill-dark;
 
   --sky-pane: ~"rgba(22, 28, 39, .82)";
   --sky-pane-strong: ~"rgba(26, 33, 46, .93)";
@@ -138,13 +142,13 @@ html[data-sky][data-theme^="dark"][data-sky-night="black"] {
 // Core's colored header: the header takes the accent, frosted, with text and
 // controls in the accent's own ink (white or near-black, whichever reads).
 html[data-sky][data-colored-header="true"] {
-  --header-bg: ~"color-mix(in srgb, @{accent} 90%, transparent)";
+  --header-bg: ~"color-mix(in srgb, @{fill} 90%, transparent)";
   --header-color: @ink;
   --header-control-bg: ~"rgba(255, 255, 255, .16)";
   --header-control-color: @ink;
 }
 html[data-sky][data-colored-header="true"][data-theme^="dark"] {
-  --header-bg: ~"color-mix(in srgb, @{accent-dark} 82%, transparent)";
+  --header-bg: ~"color-mix(in srgb, @{fill-dark} 82%, transparent)";
   --header-color: @ink-dark;
   --header-control-bg: ~"rgba(0, 0, 0, .16)";
   --header-control-color: @ink-dark;
@@ -169,3 +173,32 @@ html[data-sky][data-sky-density="compact"] { --sky-gap: 8px; --sky-row-y: 7px; -
 html[data-sky][data-sky-font="inter"] { --sky-font: "Skylight Inter", system-ui, sans-serif; }
 html[data-sky][data-sky-font="serif"] { --sky-font: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif; }
 html[data-sky] body { font-family: var(--sky-font); }
+
+// ---- Studio: text size ----
+// Core sets its text in px (body 13px, titles, the post body), so the root
+// size above only reaches the few rem sizes. Core's own sizes are scaled here
+// instead; Skylight's sizes are in em, so they follow the body. At 100% every
+// size is core's. :where() keeps each rule at core's own specificity, so it
+// beats core (it comes later) but never another extension that sizes the same
+// class (Postcards' stats, for one).
+.sky-fs(@px) { font-size: ~"calc(@{px} * var(--sky-scale, 1))"; }
+html[data-sky] {
+  --post-font-size: ~"calc(14px * var(--sky-scale, 1))";
+  @media @desktop-hd { --post-font-size: ~"calc(15px * var(--sky-scale, 1))"; }
+}
+body:where(html[data-sky] *) { .sky-fs(13px); }
+:where(html[data-sky]) .Hero h1 { .sky-fs(16px); }
+:where(html[data-sky]) .DiscussionListItem-info .item-excerpt,
+:where(html[data-sky]) .DiscussionListItem-info > .item-skylightExcerpt { .sky-fs(12px); }
+:where(html[data-sky]) .PostUser .PostUser-name,
+:where(html[data-sky]) .PostUser .PostUser-name a,
+:where(html[data-sky]) .EventPost-info { .sky-fs(14px); }
+:where(html[data-sky]) .ReplyPlaceholder { .sky-fs(15px); }
+@media @phone {
+  :where(html[data-sky]) .DiscussionListItem-count { .sky-fs(12px); }
+}
+@media @tablet-up {
+  :where(html[data-sky]) .Hero h1 { .sky-fs(22px); }
+  :where(html[data-sky]) .Hero-subtitle { .sky-fs(15px); }
+  :where(html[data-sky]) .DiscussionListItem-stats-item { .sky-fs(14px); }
+}

@@ -96,7 +96,7 @@ final class Stamp
         $accents = Color::accents((string) $look['accent']);
 
         return '--sky-accent:'.$accents['light'].';--sky-accent-dark:'.$accents['dark']
-            .';--sky-ink:'.$accents['inkLight'].';--sky-ink-dark:'.$accents['inkDark']
+            .';--sky-fill:'.$accents['fill'].';--sky-ink:'.$accents['ink']
             .';--sky-blur:'.(int) $look['blur'].'px;--sky-scale:'.((int) $look['scale'] / 100).';';
     }
 

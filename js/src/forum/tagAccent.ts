@@ -9,7 +9,8 @@ import { tagColor } from '../common/tagColor';
 
 /**
  * Inside a tag (its list, or a discussion in it), buttons, links and focus
- * rings take the tag's color, nudged until it reads well in both schemes.
+ * rings take the tag's color: buttons in the color itself, links nudged until
+ * they read well in both schemes (see ../common/color).
  * Leaves the page's accent alone everywhere else.
  */
 function colorOf(page: any): string | null {
@@ -29,7 +30,7 @@ function sync(page: any) {
 
   if (!color) {
     html.removeAttribute('data-sky-tag-color');
-    ['--sky-tag-accent', '--sky-tag-accent-dark', '--sky-tag-ink', '--sky-tag-ink-dark'].forEach((v) => html.style.removeProperty(v));
+    ['--sky-tag-accent', '--sky-tag-accent-dark', '--sky-tag-fill', '--sky-tag-ink'].forEach((v) => html.style.removeProperty(v));
     return;
   }
 
@@ -37,8 +38,8 @@ function sync(page: any) {
   html.setAttribute('data-sky-tag-color', color);
   html.style.setProperty('--sky-tag-accent', c.light);
   html.style.setProperty('--sky-tag-accent-dark', c.dark);
-  html.style.setProperty('--sky-tag-ink', c.inkLight);
-  html.style.setProperty('--sky-tag-ink-dark', c.inkDark);
+  html.style.setProperty('--sky-tag-fill', c.fill);
+  html.style.setProperty('--sky-tag-ink', c.ink);
 }
 
 export default function tagAccent() {

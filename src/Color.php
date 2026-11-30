@@ -12,9 +12,11 @@ namespace ErnestDefoe\Skylight;
 /**
  * Accent colors that stay readable.
  *
- * Any accent a member or admin picks is nudged until it reaches 4.5:1 as text
+ * As text, any accent a member or admin picks is nudged until it reaches 4.5:1
  * on Skylight's panes: darker for the light scheme, lighter for the dark one.
- * The text on an accent button is then whichever of white or ink reads better.
+ * As a fill (buttons, the colored header) it stays the color picked, and the
+ * text on it is whichever of white or ink reads better, as core's Tags does
+ * for a tag's own color.
  *
  * Mirrored in js/src/common/color.ts (keep the two in step).
  */
@@ -43,19 +45,20 @@ final class Color
     /**
      * The accent as used in each scheme, and the text color on it.
      *
-     * @return array{light: string, dark: string, inkLight: string, inkDark: string}
+     * @return array{light: string, dark: string, fill: string, ink: string}
      */
     public static function accents(string $accent): array
     {
         $accent = self::hex($accent) ?? Look::BUILT_IN['accent'];
         $light = self::reach($accent, self::LIGHT_PANE, '#000000');
         $dark = self::reach($accent, self::DARK_PANE, '#ffffff');
+        $fill = self::fill($accent);
 
         return [
             'light' => $light,
             'dark' => $dark,
-            'inkLight' => self::ink($light),
-            'inkDark' => self::ink($dark),
+            'fill' => $fill,
+            'ink' => self::ink($fill),
         ];
     }
 
@@ -71,6 +74,22 @@ final class Color
         }
 
         return $toward;
+    }
+
+    /** The color as picked, unless neither white nor ink reaches 4.5:1 on it (a few mid tones): then the smallest step darker or lighter that does. */
+    private static function fill(string $color): string
+    {
+        for ($i = 0; $i <= 25; $i++) {
+            foreach (['#000000', '#ffffff'] as $toward) {
+                $mixed = self::mix($color, $toward, $i * 0.04);
+
+                if (self::contrast(self::ink($mixed), $mixed) >= 4.5) {
+                    return $mixed;
+                }
+            }
+        }
+
+        return '#000000';
     }
 
     private static function ink(string $background): string

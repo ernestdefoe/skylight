@@ -44,9 +44,11 @@
     background: var(--sky-pane-solid);
     border-radius: var(--sky-radius-sm);
   }
-  // Core's unread bubble: the accent with its own readable ink (core's #fff
-  // fails on light accents, and the list's muted stats color would win here).
+  // Core's unread bubble: the accent fill with its own readable ink, like a
+  // button (core's #fff fails on light accents, and the list's muted stats
+  // color would win here).
   html[data-sky] .unread .DiscussionListItem-count {
+    background: var(--button-primary-bg);
     color: var(--button-primary-color);
   }
 

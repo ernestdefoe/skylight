@@ -99,11 +99,25 @@ class LookTest extends TestCase
 
             $this->assertGreaterThanOrEqual(4.5, Color::contrast($a['light'], Color::LIGHT_PANE), $hex.' light');
             $this->assertGreaterThanOrEqual(4.5, Color::contrast($a['dark'], Color::DARK_PANE), $hex.' dark');
-            $this->assertGreaterThanOrEqual(4.5, Color::contrast($a['inkLight'], $a['light']), $hex.' ink on light');
+            $this->assertGreaterThanOrEqual(4.5, Color::contrast($a['ink'], $a['fill']), $hex.' ink on fill');
         }
 
         // An accent that already reads well is left alone.
         $this->assertSame('#127c86', Color::accents('#127c86')['light']);
+
+        // As a fill (buttons) the accent stays the color picked whenever its
+        // text can read on it, so a light gold stays gold (Wlork, d/278 #23).
+        $this->assertSame('#d3a707', Color::accents('#d3a707')['fill']);
+        $this->assertSame('#127c86', Color::accents('#127c86')['fill']);
+    }
+
+    public function test_text_on_every_fill_reads(): void
+    {
+        for ($v = 0; $v < 0x1000; $v += 7) {
+            $hex = sprintf('#%x%x%x', $v >> 8, ($v >> 4) & 15, $v & 15);
+            $a = Color::accents($hex);
+            $this->assertGreaterThanOrEqual(4.5, Color::contrast($a['ink'], $a['fill']), $hex);
+        }
     }
 
     /** @param array<string, string> $values */

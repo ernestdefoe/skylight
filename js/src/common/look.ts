@@ -171,13 +171,13 @@ export function attributes(look: Look, p: Payload = payload()): { a: Record<stri
       'data-sky-hc': look.hc ? 'on' : 'off',
     },
     s:
-      `--sky-accent:${c.light};--sky-accent-dark:${c.dark};--sky-ink:${c.inkLight};--sky-ink-dark:${c.inkDark};` +
+      `--sky-accent:${c.light};--sky-accent-dark:${c.dark};--sky-fill:${c.fill};--sky-ink:${c.ink};` +
       `--sky-blur:${look.blur}px;--sky-scale:${look.scale / 100};` +
       (img ? `--sky-bg-img:url("${String(img).replace(/"/g, '%22')}");` : ''),
   };
 }
 
-const VARS = ['--sky-accent', '--sky-accent-dark', '--sky-ink', '--sky-ink-dark', '--sky-blur', '--sky-scale', '--sky-bg-img'];
+const VARS = ['--sky-accent', '--sky-accent-dark', '--sky-fill', '--sky-ink', '--sky-ink-dark', '--sky-blur', '--sky-scale', '--sky-bg-img'];
 
 /** Put a look on the page. Only while Skylight is the visitor's theme (the server stamped data-sky). */
 export function stamp(look: Look, explicitGlass = false): void {

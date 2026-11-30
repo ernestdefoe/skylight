@@ -139,6 +139,13 @@ function cardPicture(src: string): JSX.Element {
 }
 
 function extendRows() {
+  // Core keeps a row's DOM until its discussion changes (SubtreeRetainer). The
+  // view decides what a row renders (picture, avatar, who replied), so a view
+  // switch that fetches nothing must rebuild the rows too.
+  extend(DiscussionListItem.prototype, 'oninit', function () {
+    this.subtree.check(currentView);
+  });
+
   // Each row carries its tag's color (the card's top edge) and, on Cards, its excerpt.
   extend(DiscussionListItem.prototype, 'elementAttrs', function (attrs: any) {
     const color = tagColor((this.attrs.discussion as any).tags?.());

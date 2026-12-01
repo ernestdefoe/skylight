@@ -25,6 +25,6 @@ class WardrobeProvider extends AbstractServiceProvider
 
     public function register(): void
     {
-        $this->container->bind(self::BINDING, fn ($container) => fn (User $actor, ?string $cookie): ?string => $container->make('Ernestdefoe\\Wardrobe\\ThemeRegistry')->resolve($actor, $cookie));
+        $this->container->bind(self::BINDING, fn ($container) => fn (User $actor, ?string $cookie): ?string => $container->make('ErnestDefoe\\Wardrobe\\ThemeRegistry')->resolve($actor, $cookie));
     }
 }

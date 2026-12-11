@@ -38,6 +38,8 @@ return [
      * Where the Inter font is, as an absolute URL baked into the stylesheet.
      * 🚨 Not a relative url(): Wardrobe serves each theme's CSS from its own
      * path, and a relative URL resolved against that 404s the font.
+     * resolve() because addCustomLessVariable() takes a plain callable that
+     * Flarum calls without the container, so nothing can be injected into it.
      */
     (new Extend\Theme())
         ->addCustomLessVariable('skylight-fonts', fn () => '"'.resolve(Filesystem::class)->disk('flarum-assets')->url('extensions/ernestdefoe-skylight/fonts/').'"'),

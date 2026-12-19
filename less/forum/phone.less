@@ -23,14 +23,14 @@
   // and Skylight's views stat when fof/discussion-views is on; see forum/listViews.tsx).
   html[data-sky] .DiscussionListItem-stats {
     top: var(--sky-row-y);
-    right: 8px;
+    inset-inline-end: 8px;
     width: 52px;
     flex-direction: column;
     align-items: center;
     gap: 4px;
   }
   html[data-sky] .DiscussionListItem-main {
-    padding-right: 56px;
+    padding-inline-end: 56px;
   }
   html[data-sky] .Skylight-views {
     font-size: 11px;
@@ -61,7 +61,7 @@
     min-height: 0;
   }
   html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-main {
-    padding-right: 0;
+    padding-inline-end: 0;
   }
   html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .Skylight-views {
     font-size: inherit;
@@ -83,7 +83,7 @@
     gap: 8px;
   }
   html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-main {
-    padding-right: 0;
+    padding-inline-end: 0;
   }
   // A fixed width, so the reply counts line up row to row.
   html[data-sky][data-sky-view="compact"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .Skylight-views {
@@ -92,8 +92,8 @@
 
   // Posts: panes with an even gutter on both sides.
   html[data-sky] .PostStream-item:has(+ .PostStream-item) {
-    margin-left: 0;
-    margin-right: 0;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
     padding: 0;
   }
   html[data-sky] .PostStream-item > .CommentPost,
@@ -164,10 +164,11 @@
       display: block;
       width: auto;
       margin: 0;
-      padding: 0 52px 0 0;
+      padding-block: 0;
+      padding-inline: 0 52px;
       font-size: 1.15em;
       line-height: 1.3;
-      text-align: left;
+      text-align: start;
       color: var(--heading-color) !important;
     }
     // The header (title and close) stays at the top of the screen while the

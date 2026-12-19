@@ -5,7 +5,7 @@
 
 html[data-sky] .Skylight-studio {
   &.Modal { width: 400px; max-width: 100%; }
-  .Modal-header { text-align: left; padding: 18px 20px 6px; }
+  .Modal-header { text-align: start; padding: 18px 20px 6px; }
   .Modal-header h3 { font-size: 1.15em; }
   .Skylight-studioIcon { color: var(--primary-color); }
 }
@@ -13,7 +13,8 @@ html[data-sky] .Skylight-studio {
   html[data-sky] .ModalManager:has(.Skylight-studio) {
     // Pinned to the right so the page stays visible beside it.
     .modal-dialog.Skylight-studio {
-      margin: 68px 20px 20px auto;
+      margin-block: 68px 20px;
+      margin-inline: auto 20px;
     }
   }
   html[data-sky] .ModalManager:has(.Skylight-studio) + .Modal-backdrop,
@@ -40,7 +41,7 @@ html[data-sky] .Skylight-studioFoot {
   border-top: 1px solid var(--sky-hairline);
   border-radius: 0 0 var(--sky-radius) var(--sky-radius);
 
-  .Button--primary { margin-left: auto; }
+  .Button--primary { margin-inline-start: auto; }
 }
 
 // ---- Controls (shared with the admin page) ----
@@ -52,7 +53,7 @@ html[data-sky] .Skylight-studioFoot {
   min-width: 0;
 
   legend {
-    float: left;
+    float: inline-start;
     width: 100%;
     margin: 0 0 9px;
     padding: 0;
@@ -111,7 +112,7 @@ html[data-sky] .Skylight-studioFoot {
 }
 .Skylight-row output {
   width: 48px;
-  text-align: right;
+  text-align: end;
   color: var(--muted-color);
   font-variant-numeric: tabular-nums;
 }
@@ -165,8 +166,8 @@ html[data-sky] .Skylight-studioFoot {
 
   span {
     position: absolute;
-    left: -4px;
-    right: -4px;
+    inset-inline-start: -4px;
+    inset-inline-end: -4px;
     bottom: -18px;
     font-size: 0.75em;
     color: var(--muted-color);

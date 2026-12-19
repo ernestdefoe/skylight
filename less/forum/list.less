@@ -25,7 +25,7 @@ html[data-sky] .DiscussionListItem {
 // Room for the row's controls; on phones they slide out from under the row.
 @media @tablet-up {
   html[data-sky] .DiscussionListItem {
-    padding-right: 28px;
+    padding-inline-end: 28px;
   }
 }
 html[data-sky] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions > li + li {
@@ -50,7 +50,8 @@ html[data-sky] .DiscussionList:not(.DiscussionList--searchResults) .unread .Disc
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  margin: 0 8px 0.15em 0;
+  margin-block: 0 0.15em;
+  margin-inline: 0 8px;
   vertical-align: middle;
   background: var(--primary-color);
   box-shadow: 0 0 0 3px ~"color-mix(in srgb, var(--primary-color) 20%, transparent)";
@@ -83,7 +84,7 @@ html[data-sky] .DiscussionListItem-stats-item {
   // count; with views beside it, move them clear of both counts
   // (28px controls + 12px padding + 42px + 12px gap + 70px + 10px).
   html[data-sky] .DiscussionListItem:has(.Skylight-views) .DiscussionListItem-info > .item-tags {
-    right: 174px;
+    inset-inline-end: 174px;
   }
 }
 
@@ -91,7 +92,7 @@ html[data-sky] .DiscussionListItem-stats-item {
 // hide the copy it pins over the row's edge and give back the room it keeps.
 html[data-sky] .DiscussionListItem-content:has(.Skylight-views) {
   .DiscussionListItem-main {
-    margin-right: 0;
+    margin-inline-end: 0;
   }
   .DiscussionListItem-info > .item-discussion-views {
     display: none;
@@ -152,7 +153,7 @@ html[data-sky] .Skylight-viewSwitch .Button.on {
 // faded strip beside the title.
 html[data-sky][data-sky-view="list"][data-sky-tags="below"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions {
   .DiscussionListItem-title {
-    margin-right: 0;
+    margin-inline-end: 0;
   }
   .DiscussionListItem-info {
     display: flex;

@@ -34,8 +34,8 @@ html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionLis
   &::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     top: 0;
     height: 3px;
     // Rounded to the card's corners (the card can't clip: its menu opens past it).
@@ -43,14 +43,17 @@ html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionLis
     background: linear-gradient(90deg, var(--sky-tag, var(--primary-color)), ~"color-mix(in srgb, var(--sky-tag, var(--primary-color)) 10%, transparent)");
     pointer-events: none;
   }
+  &:dir(rtl)::after {
+    background: linear-gradient(270deg, var(--sky-tag, var(--primary-color)), ~"color-mix(in srgb, var(--sky-tag, var(--primary-color)) 10%, transparent)");
+  }
   &:hover {
     transform: translateY(-2px);
     box-shadow: var(--sky-shadow), 0 12px 28px ~"rgba(20, 40, 70, .08)";
   }
-  // Card controls sit in the top-right corner, over the card.
+  // Card controls sit in the top corner at the end of the line, over the card.
   .DiscussionListItem-controls {
     top: 10px;
-    right: 8px;
+    inset-inline-end: 8px;
     z-index: 2;
   }
   // An open menu stays above the cards after this one.
@@ -76,7 +79,7 @@ html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionLis
 }
 html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-title {
   order: 2;
-  margin-right: 0;
+  margin-inline-end: 0;
   font-size: 1.1em;
   line-height: 1.35;
   white-space: normal;
@@ -106,7 +109,7 @@ html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionLis
     margin: 0 0 8px;
     // Clear of the card's menu button in the top-right corner; every tag
     // shows, wrapping onto a second line when they don't fit.
-    padding-right: 30px;
+    padding-inline-end: 30px;
     white-space: normal;
     overflow: visible;
     -webkit-mask-image: none;
@@ -145,7 +148,7 @@ html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionLis
 html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionList > .DiscussionList-discussions .DiscussionListItem-badges {
   position: absolute;
   top: -7px;
-  left: -7px;
+  inset-inline-start: -7px;
   width: auto;
   margin: 0;
   display: flex;
@@ -153,7 +156,8 @@ html[data-sky][data-sky-view="cards"] :not(.DiscussionListPane) > .DiscussionLis
   .Badge {
     --size: 16px;
     font-size: 8px;
-    margin: 0 -4px 0 0;
+    margin-block: 0;
+    margin-inline: 0 -4px;
   }
 }
 // The card's foot: who replied, then the counts.

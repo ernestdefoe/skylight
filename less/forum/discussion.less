@@ -53,13 +53,13 @@ html[data-sky] .PostStream-item > .CommentPost.Post--hidden:not(.revealContent) 
   }
 }
 html[data-sky] .PostStream-item > .Post--event {
-  padding-left: var(--post-padding);
+  padding-inline-start: var(--post-padding);
 }
 html[data-sky] .ReplyPlaceholder {
   border: 1px solid var(--sky-pane-border);
   margin-top: var(--sky-gap);
   // Core pulls it 20px left of the posts; here it lines up with them.
-  margin-left: 0;
+  margin-inline-start: 0;
   width: 100%;
   color: var(--muted-color);
 }
@@ -73,9 +73,12 @@ html[data-sky] .Post-body {
   line-height: 1.65;
 }
 html[data-sky] .Post-body blockquote {
-  border-left: 3px solid var(--primary-color);
+  border-inline-start: 3px solid var(--primary-color);
   background: var(--control-bg);
-  border-radius: 0 var(--sky-radius-sm) var(--sky-radius-sm) 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: var(--sky-radius-sm);
+  border-end-end-radius: var(--sky-radius-sm);
+  border-end-start-radius: 0;
   color: var(--muted-color);
 }
 html[data-sky] .Post-body code,
@@ -128,8 +131,8 @@ html[data-sky][data-sky-density="compact"] {
   // isn't one (an event line); its last, and a post before anything else.
   .PostStream-item:first-child > .CommentPost,
   .PostStream-item:not(:has(> .CommentPost)) + .PostStream-item > .CommentPost {
-    border-top-left-radius: var(--sky-radius);
-    border-top-right-radius: var(--sky-radius);
+    border-start-start-radius: var(--sky-radius);
+    border-start-end-radius: var(--sky-radius);
     border-top-width: 1px;
     background-image: none;
   }
@@ -137,8 +140,8 @@ html[data-sky][data-sky-density="compact"] {
     margin-top: 8px;
   }
   .PostStream-item:not(:has(+ .PostStream-item > .CommentPost)) > .CommentPost {
-    border-bottom-left-radius: var(--sky-radius);
-    border-bottom-right-radius: var(--sky-radius);
+    border-end-start-radius: var(--sky-radius);
+    border-end-end-radius: var(--sky-radius);
     box-shadow: var(--sky-shadow);
   }
 }
